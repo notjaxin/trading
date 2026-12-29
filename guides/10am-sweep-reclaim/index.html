@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>10AM sweep and reclaim</title>
+<meta name="claude:search" content="A step-by-step visual guide to the 10AM sweep-and-reclaim day-trading setup on Nasdaq futures (MNQ/NQ). A drawn candlestick chart marks the 10:00 open, the liquidity sweep, the close back past the open, the entry, stop and target, followed by numbered steps, prop-firm sizing rules and no-trade conditions. Also known as the 10AM Powell model or 10am candle strategy.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@112,800&family=Archivo:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0e0e0e);--ink:light-dark(#111,#f1f1f1);--mute:light-dark(#5b5b5b,#a3a3a3);--line:light-dark(#e3e3e3,#2a2a2a);--red:#e4002b;--card:light-dark(#f5f5f5,#171717)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip}
+main{max-width:1100px;margin:0 auto;padding:28px 16px 48px}
+h1{font:800 clamp(32px,6vw,52px)/1.05 Archivo,system-ui,sans-serif;font-stretch:112%;margin:0 0 10px;border-top:6px solid var(--ink);padding-top:14px}
+.lead{color:var(--mute);margin:0 0 22px;max-width:62ch}
+figure{margin:0 0 30px}
+.chart{background:#0f1520;border-radius:10px;padding:10px}
+svg{display:block;width:100%;height:auto}
+figcaption{color:var(--mute);font-size:14px;margin-top:8px}
+h2{font:800 26px/1.1 Archivo,system-ui,sans-serif;font-stretch:112%;margin:34px 0 14px}
+ol.steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:12px}
+ol.steps li{display:grid;grid-template-columns:52px minmax(0,1fr);gap:12px;padding:14px;border-top:3px solid var(--ink);background:var(--card)}
+.n{font:800 40px/1 Archivo,system-ui,sans-serif;font-stretch:112%}
+.steps b{display:block;font-size:17px;margin-bottom:2px}
+.steps p{margin:0;color:var(--mute);font-size:15px}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:16px}
+.box{padding:16px 18px;background:var(--card);border-top:3px solid var(--ink)}
+.box.warn{border-top-color:var(--red)}
+.box h3{margin:0 0 8px;font-size:18px}
+.box ul{margin:0;padding-inline-start:20px}
+.box li{margin:4px 0}
+.big{font:800 30px/1 Archivo,system-ui,sans-serif;font-stretch:112%;color:var(--red)}
+.note{color:var(--mute);font-size:14px;margin-top:28px;border-top:1px solid var(--line);padding-top:12px}
+</style>
+</head>
+<body>
+<main>
+<h1>The 10AM sweep and reclaim</h1>
+<p class="lead">Long version on MNQ, step by step. For a short, flip everything: the sweep goes up through a high, then price closes back below the 10:00 open.</p>
+
+<figure>
+<div class="chart">
+<svg viewBox="0 0 760 345" role="img" aria-label="Five-minute chart: at 10:00 price wicks down through a key level, closes back above the 10:00 open, retests the open for the entry, then rallies to the previous day's high. Stop sits below the sweep wick.">
+<rect x="356" y="20" width="48" height="292" fill="#38bdf8" opacity=".08"/>
+<rect x="40" y="248" width="680" height="14" fill="#a78bfa" opacity=".28"/>
+<text x="48" y="243" fill="#c4b5fd" font-size="12">Key level (prev low / gap)</text>
+<line x1="40" y1="58" x2="720" y2="58" stroke="#22c55e" stroke-width="2" stroke-dasharray="6 5"/>
+<line x1="356" y1="190" x2="720" y2="190" stroke="#38bdf8" stroke-width="2" stroke-dasharray="6 5"/>
+<line x1="356" y1="292" x2="720" y2="292" stroke="#ef4444" stroke-width="2" stroke-dasharray="6 5"/>
+<line x1="70" y1="140" x2="70" y2="172" stroke="#ef4444" stroke-width="2"/><rect x="60" y="150" width="20" height="15" fill="#ef4444" rx="2"/><line x1="132" y1="152" x2="132" y2="176" stroke="#22c55e" stroke-width="2"/><rect x="122" y="158" width="20" height="7" fill="#22c55e" rx="2"/><line x1="194" y1="154" x2="194" y2="184" stroke="#ef4444" stroke-width="2"/><rect x="184" y="158" width="20" height="20" fill="#ef4444" rx="2"/><line x1="256" y1="168" x2="256" y2="188" stroke="#22c55e" stroke-width="2"/><rect x="246" y="172" width="20" height="6" fill="#22c55e" rx="2"/><line x1="318" y1="166" x2="318" y2="196" stroke="#ef4444" stroke-width="2"/><rect x="308" y="172" width="20" height="18" fill="#ef4444" rx="2"/><line x1="380" y1="168" x2="380" y2="275" stroke="#22c55e" stroke-width="2"/><rect x="370" y="175" width="20" height="15" fill="#22c55e" rx="2"/><line x1="442" y1="170" x2="442" y2="192" stroke="#ef4444" stroke-width="2"/><rect x="432" y="175" width="20" height="5" fill="#ef4444" rx="2"/><line x1="504" y1="132" x2="504" y2="184" stroke="#22c55e" stroke-width="2"/><rect x="494" y="140" width="20" height="40" fill="#22c55e" rx="2"/><line x1="566" y1="100" x2="566" y2="146" stroke="#22c55e" stroke-width="2"/><rect x="556" y="110" width="20" height="30" fill="#22c55e" rx="2"/><line x1="628" y1="58" x2="628" y2="116" stroke="#22c55e" stroke-width="2"/><rect x="618" y="70" width="20" height="40" fill="#22c55e" rx="2"/>
+<polygon points="442,190 434,203 450,203" fill="#38bdf8"/>
+<g font-size="12" font-weight="700" text-anchor="middle" fill="#0f1520">
+<circle cx="372" cy="36" r="11" fill="#38bdf8"/><text x="372" y="40">1</text>
+<circle cx="404" cy="278" r="11" fill="#f472b6"/><text x="404" y="282">2</text>
+<circle cx="346" cy="214" r="11" fill="#f8fafc"/><text x="346" y="218">3</text>
+<circle cx="468" cy="214" r="11" fill="#38bdf8"/><text x="468" y="218">4</text>
+<circle cx="596" cy="306" r="11" fill="#ef4444"/><text x="596" y="310">5</text>
+<circle cx="660" cy="40" r="11" fill="#22c55e"/><text x="660" y="44">6</text>
+</g>
+<g font-size="12.5" fill="#e2e8f0">
+<text x="388" y="40">10:00 candle opens: mark the open</text>
+<text x="420" y="282">Wick sweeps below the key level</text>
+<text x="330" y="218" text-anchor="end">Closes back above the open</text>
+<text x="484" y="218">Entry: limit at the 10:00 open</text>
+<text x="612" y="310">Stop below the wick</text>
+<text x="676" y="44">Target</text>
+<text x="48" y="52" fill="#86efac">Prev day high / higher-timeframe level</text>
+<text x="715" y="185" text-anchor="end" fill="#7dd3fc">10:00 open</text>
+</g>
+<g font-size="11" fill="#94a3b8">
+<text x="70" y="330" text-anchor="middle">9:35</text><text x="132" y="330" text-anchor="middle">9:40</text><text x="194" y="330" text-anchor="middle">9:45</text><text x="256" y="330" text-anchor="middle">9:50</text><text x="318" y="330" text-anchor="middle">9:55</text><text x="380" y="330" text-anchor="middle" fill="#7dd3fc" font-weight="700">10:00</text><text x="442" y="330" text-anchor="middle">10:05</text><text x="504" y="330" text-anchor="middle">10:10</text><text x="566" y="330" text-anchor="middle">10:15</text><text x="628" y="330" text-anchor="middle">10:20</text>
+</g>
+</svg>
+</div>
+<figcaption>Drawn example, 5-minute candles. The trade only exists if step 2 and step 3 both happen.</figcaption>
+</figure>
+
+<h2>Step by step</h2>
+<ol class="steps">
+<li><span class="n">1</span><div><b>Mark the 10:00 open</b><p>At 10:00 New York time, draw a line at the open of the new candle. That line is your entry.</p></div></li>
+<li><span class="n">2</span><div><b>Wait for the sweep</b><p>Price wicks through a key level: the previous low, overnight low or a gap. That grabs the stops sitting there.</p></div></li>
+<li><span class="n">3</span><div><b>Wait for the reclaim</b><p>A candle closes back above the 10:00 open. No close back above it means no trade.</p></div></li>
+<li><span class="n">4</span><div><b>Enter on the retest</b><p>Limit buy at the 10:00 open line. If price never comes back to it, you miss the trade. Don't chase.</p></div></li>
+<li><span class="n">5</span><div><b>Stop below the wick</b><p>A few ticks under the sweep low. If the wick gets taken out, the idea is wrong.</p></div></li>
+<li><span class="n">6</span><div><b>Target a higher level</b><p>Previous day high, overnight high or the next clear level. Take the profit and you're done for the day.</p></div></li>
+</ol>
+
+<h2>Your Lucid version</h2>
+<div class="two">
+<div class="box">
+<h3>Sizing</h3>
+<p class="big">$200 risk</p>
+<ul>
+<li>Contracts = $200 ÷ (stop points × $2). A 20-pt stop is 5 MNQ.</li>
+<li>Aim for about 1:5, so a win is about $1,000. That stays under the $1,200 day cap.</li>
+<li>One win, then stop for the day.</li>
+<li>Two tries at most. Two losses = −$400, then stop.</li>
+</ul>
+</div>
+<div class="box warn">
+<h3>Don't take it if</h3>
+<ul>
+<li>There's red-folder news at 10:00 (ISM, JOLTS, sentiment). On Lucid Daily, enter only after 10:01.</li>
+<li>No sweep, or no close back past the open.</li>
+<li>The stop would be wider than about 40 pts.</li>
+<li>You've already hit your daily stop or the day cap.</li>
+</ul>
+</div>
+</div>
+
+<p class="note">The 1:5 reward and 50% win rate are claims from forum posts and haven't been verified. Paper-trade 20 setups and log each one: sweep yes/no, reclaim yes/no, target or stop. Only add it to your playbook if it pays.</p>
+</main>
+</body>
+</html>

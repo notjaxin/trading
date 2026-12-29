@@ -1,0 +1,20 @@
+# Keys and local config
+.env
+.env.*
+*.key
+*.pem
+credentials*.json
+
+# Installed packages and build output
+node_modules/
+dist/
+build/
+__pycache__/
+*.pyc
+
+# Screenshots from the journal test scripts
+*.png
+!guides/**/*.png
+
+# Personal trading data (account numbers, balances)
+journal/*.html
