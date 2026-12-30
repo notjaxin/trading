@@ -11,3 +11,4 @@ Trading tools and guides.
   - `t.js`, `shots.js`, `prelog-test.js`: Playwright checks. Run as `node journal/tools/t.js path/to/journal.html`.
 
 The journal itself is not in this repository, because it holds account numbers and balances.
+- `panel/trading/`: the Trading side panel for Claude (a hooks plugin). It shows each prop-firm account's progress to target, room to the max loss limit, today's pass zone, daily rules and milestones, all stored in a Google Sheet. Set the plugin's `sheetId` option to your own sheet's ID.

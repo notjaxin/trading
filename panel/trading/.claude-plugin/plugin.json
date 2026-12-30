@@ -1,0 +1,14 @@
+{
+  "name": "trading",
+  "version": "0.1.0",
+  "description": "Trading panel: prop-firm accounts, today's max, rules and milestones, kept in a Google Sheet",
+  "types": "./types/index.d.ts",
+  "userConfig": {
+    "sheetId": {
+      "type": "string",
+      "title": "Google Sheet ID",
+      "description": "ID of the Google Sheet with the 'Trading Accounts', 'Trading Rules' and 'Trading Milestones' tabs (the part of its URL after /d/).",
+      "required": true
+    }
+  }
+}
