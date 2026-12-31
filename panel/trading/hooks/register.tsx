@@ -301,7 +301,7 @@ export const register: Register = (on, options) => {
     const err = await read($, error)
     const date = tradingDate(await $.clock.now())
     const doneRules = rl.filter(r => r.tickedOn === date).length
-    const isInactive = (a: Account) => /clos|fail|breach|cancel|pass|fund/i.test(a.status)
+    const isInactive = (a: Account) => /clos|fail|breach|cancel|^pass/i.test(a.status)
     const active = list.filter(a => !isInactive(a))
     const hidden = list.filter(isInactive)
 
